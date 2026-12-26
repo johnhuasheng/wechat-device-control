@@ -1,0 +1,9 @@
+{
+  "appid": "touristappid",
+  "projectname": "camera-console",
+  "description": "K230 相机与 ESP32 双轴云台",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "libVersion": "3.7.12",
+  "setting": { "es6": true, "urlCheck": false }
+}

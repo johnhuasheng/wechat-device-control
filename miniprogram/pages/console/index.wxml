@@ -1,0 +1,92 @@
+<view class="page">
+  <view class="masthead">
+    <view class="brand">
+      <view class="brand-mark"><view class="brand-lens"></view></view>
+      <view>
+        <view class="heading">{{device ? device.name : '云台控制台'}}</view>
+        <view class="subheading">{{device ? '相机与视角控制' : '连接设备，查看实时画面'}}</view>
+      </view>
+    </view>
+    <button wx:if="{{signedIn && device}}" class="quiet compact" bindtap="openDevices">设备</button>
+  </view>
+
+  <block wx:if="{{!signedIn}}">
+    <view class="welcome">
+      <view class="welcomemark"><view class="welcome-lens"></view></view>
+      <view class="welcome-title">进入控制台</view>
+      <view class="welcome-copy">{{loginMode === 'demo' ? '使用模拟相机，体验配对与双轴操控。' : loginMode === 'bench' ? '输入电脑网关配置中的联调口令。' : '使用微信身份登录后，即可添加自己的相机。'}}</view>
+    </view>
+    <view class="card form">
+      <input wx:if="{{loginMode === 'bench'}}" class="input" value="{{benchKey}}" password placeholder="联调口令" bindinput="setKey" bindconfirm="login" />
+      <button wx:if="{{loginMode}}" class="primary" disabled="{{loginBusy}}" loading="{{loginBusy}}" bindtap="login">{{loginMode === 'wechat' ? '微信登录' : loginMode === 'bench' ? '进入联调' : '进入演示'}}</button>
+      <button wx:else class="primary" disabled="{{!ready}}" bindtap="refresh">{{ready ? '重试连接' : '连接网关中'}}</button>
+      <view wx:if="{{issue}}" class="issue">{{issue}}</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{!device || showDevices}}">
+    <view class="card form">
+      <view class="section-head">
+        <view class="section-title">我的设备</view>
+        <button wx:if="{{device}}" class="quiet compact" bindtap="closeDevices">返回操控</button>
+      </view>
+      <view wx:if="{{!devices.length}}" class="muted">配对成功后，设备会出现在这里。</view>
+      <button wx:for="{{devices}}" wx:key="id" class="device-row" data-id="{{item.id}}" bindtap="switchDevice">
+        <text>{{item.name}}</text>
+        <text class="device-action">打开 ›</text>
+      </button>
+    </view>
+    <view class="card form">
+      <view class="section-title">添加设备</view>
+      <view class="muted">{{loginMode === 'demo' ? '输入 DEMO 连接演示相机。' : '输入设备的配对码，也可扫描包含配对码的二维码。'}}</view>
+      <view class="input-row">
+        <input class="input" maxlength="32" value="{{pairCode}}" placeholder="输入配对码" bindinput="setCode" bindconfirm="pair" confirm-type="done" />
+        <button class="quiet compact" bindtap="scanCode">扫码</button>
+      </view>
+      <button class="primary" disabled="{{!pairCode || pairBusy}}" loading="{{pairBusy}}" bindtap="pair">连接设备</button>
+      <view wx:if="{{issue}}" class="issue">{{issue}}</view>
+    </view>
+    <button class="quiet logout" bindtap="logout">退出登录</button>
+  </block>
+
+  <block wx:else>
+    <view class="monitor">
+      <view class="monitor-head">
+        <view class="monitor-title">相机预览</view>
+        <view class="signal {{frame ? 'signal-live' : ''}}"><view class="dot"></view>{{frame ? '画面接收中' : cameraLabel}}</view>
+      </view>
+      <view class="viewport">
+        <image wx:if="{{frame}}" class="camera" src="{{frame}}" mode="aspectFit" />
+        <view wx:else class="viewfinder">
+          <view class="focus"><text>＋</text></view>
+          <text>{{cameraLabel}}</text>
+        </view>
+      </view>
+      <view class="monitor-foot">
+        <text>{{device.demo ? '模拟画面' : 'K230 相机'}}</text>
+        <text>{{device.demo ? '演示模式' : device.id}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{hasControls}}" class="card control">
+      <view class="section-head">
+        <view class="section-title">视角控制</view>
+        <view class="control-status {{device.controlOnline ? 'online' : ''}}"><view class="dot"></view>{{device.controlOnline ? '云台在线' : '云台离线'}}</view>
+      </view>
+      <view class="readouts">
+        <view class="readout"><text>水平目标</text><text class="angle">{{device.position ? device.position.pan + '°' : '—'}}</text></view>
+        <view class="readout"><text>俯仰目标</text><text class="angle">{{device.position ? device.position.tilt + '°' : '—'}}</text></view>
+      </view>
+      <view class="pad">
+        <view class="pad-row"><button class="pad-key" aria-label="向上" disabled="{{blocked}}" data-action="up" bindtap="move">↑</button></view>
+        <view class="pad-row">
+          <button class="pad-key" aria-label="向左" disabled="{{blocked}}" data-action="left" bindtap="move">←</button>
+          <button class="pad-key center" disabled="{{blocked}}" data-action="center" bindtap="move">回中</button>
+          <button class="pad-key" aria-label="向右" disabled="{{blocked}}" data-action="right" bindtap="move">→</button>
+        </view>
+        <view class="pad-row"><button class="pad-key" aria-label="向下" disabled="{{blocked}}" data-action="down" bindtap="move">↓</button></view>
+      </view>
+      <view class="command-note {{issue ? 'issue' : ''}}">{{issue || commandLabel || '点按方向键，每次移动 ' + device.capabilities['panTilt@1'].step + '°'}}</view>
+    </view>
+  </block>
+</view>

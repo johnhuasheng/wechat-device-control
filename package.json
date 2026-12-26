@@ -1,0 +1,10 @@
+{
+  "name": "camera-console",
+  "private": true,
+  "scripts": {
+    "demo": "node gateway/server.mjs --demo",
+    "configure": "node gateway/setup.mjs",
+    "start": "node gateway/server.mjs",
+    "test": "node --test"
+  }
+}

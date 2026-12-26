@@ -1,0 +1,5 @@
+gateway.local.json
+.gateway/
+project.private.config.json
+firmware/esp32_pan_tilt/secrets.h
+

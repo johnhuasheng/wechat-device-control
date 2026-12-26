@@ -1,0 +1,8 @@
+{
+  "pages": ["pages/console/index"],
+  "window": {
+    "navigationBarTitleText": "远程相机"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
