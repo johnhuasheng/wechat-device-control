@@ -1,3 +1,25 @@
+# 微信小程序远程云台
+
+在局域网内通过微信小程序查看 K230 相机画面，由 Node.js 网关和 ESP32 协同控制云台的水平与俯仰角度。
+
+[手机与电脑浏览](https://johnhuasheng.github.io/project-gallery/wechat-device-control/) · [作品目录](https://johnhuasheng.github.io/project-gallery/)
+
+## 从这里开始
+
+- [小程序](https://github.com/johnhuasheng/wechat-device-control/tree/main/miniprogram)
+- [相机与云台固件](https://github.com/johnhuasheng/wechat-device-control/tree/main/firmware)
+- [网关代码](https://github.com/johnhuasheng/wechat-device-control/tree/main/gateway)
+
+手机可阅读说明并查看项目资料。完整功能需要在电脑上安装依赖或连接相应设备。
+
+图示与仿真用于说明设计思路。实物接线、控制参数和运行条件需按对应硬件单独核验。
+
+[MIT 许可](./LICENSE) · MIT 仅适用于 johnhuasheng 有权许可的原创程序代码。第三方代码、教程与示例、课程文档、数据、模型、硬件设计、字体和影音图片均保留各自权利及原许可。
+
+---
+
+## 原项目文档
+
 # K230 远程相机与双轴云台
 
 用微信小程序绑定相机、查看持续更新的画面，并调整镜头的水平和俯仰方向。首版按同一局域网联调设计，电脑运行 Node 与 FFmpeg 网关。
